@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+         <h1>simple digital clock</h1>
+         <div id="clock"></div>
+          <button id="btn1"> start</button>
+         <button id="btn2">stop</button>
+
+    </div>
+<script>
+    const btn1 = document.getElementById('btn1');
+    const btn2 = document.getElementById('btn2');
+    btn1.addEventListener('click', function(){
+        window.alert('clock started');
+    });
+    btn2.addEventListener('click', function(){
+        window.alert('clock stopped');
+    });
+   const date=new Date();
+   document.getElementById('clock').innerHTML=date.getHours();
+   document.getElementById('clock').innerHTML+=":"+date.getMinutes();
+   document.getElementById('clock').innerHTML+=":"+date.getSeconds();
+   let timer;
+   function updateClock(){
+    timer=setInterval(function(){
+        const date=new Date();
+        document.getElementById('clock').innerHTML=date.getHours();
+        document.getElementById('clock').innerHTML+=":"+date.getMinutes();
+        document.getElementById('clock').innerHTML+=":"+date.getSeconds();
+    },1000);
+   }
+   btn1.addEventListener('click', function(){
+    updateClock(); 
+    timer = setInterval(updateClock, 1000);
+});
+
+btn2.addEventListener('click', function(){
+    clearInterval(timer);
+    timer = null;
+})
+
+</script>
+
+</body>
+</html>
